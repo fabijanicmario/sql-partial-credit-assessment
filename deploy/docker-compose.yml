@@ -1,8 +1,9 @@
 # Single-machine deployment of the DA/SA grading pipeline.
 #
-#   cp .env.example .env        # in the repository root, then set the passwords
-#   docker compose --env-file ../.env -f deploy/docker-compose.yml up --build -d
-#   docker compose --env-file ../.env -f deploy/docker-compose.yml --profile mssql up -d   # + SQL Server
+# Run from the repository root (step-by-step guide: docs/getting-started.md):
+#   cp .env.example .env        # then set the passwords
+#   docker compose --env-file .env -f deploy/docker-compose.yml up --build -d
+#   docker compose --env-file .env -f deploy/docker-compose.yml --profile mssql up --build -d   # + SQL Server
 #
 # Jobs are submitted with services/batch-runner or services/calibration-runner, run on the host
 # with RABBIT_MQ_AMQP=amqp://localhost and PG_HOST=localhost PG_DATABASE=grader (they read the
@@ -95,6 +96,7 @@ services:
       MSSQL_SA_PASSWORD: ${MSSQL_PASSWORD:?set MSSQL_PASSWORD in .env}
     volumes:
       - ../databases/adventureworksobp_schema_mssql.sql:/init/adventureworksobp_schema_mssql.sql:ro
+      - ../examples/sample_data/adventureworksobp_sample_rows.sql:/init/adventureworksobp_sample_rows.sql:ro
       - mssql-data:/var/opt/mssql
 
 networks:

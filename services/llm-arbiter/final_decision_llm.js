@@ -43,13 +43,14 @@ const DATA_DIR   = process.env.DATA_DIR   || path.join(process.cwd(), "data");
 // u izlaznoj datoteci, pa bi u starom folderu (v3) preskočila svih 500.
 const OUTPUT_DIR = process.env.OUTPUT_DIR || path.join(process.cwd(), "output");
 
-// Iste ulazne datoteke kao za 1. i 2. hibridnu metodu (PROVJERI nazive!).
+// Same input files as hybrid methods 1 and 2 (docs/data-format.md: hybrid_input_{FER,ABU}.csv);
+// override with INPUT_FER / INPUT_ABU, or grade one institution only with ONLY=FER or ONLY=ABU.
 const JOBS = [
-  { name: "FER", input: path.join(DATA_DIR, "hyb_ts1_novih_random_500_v3_PSO_DA_binaran.csv"),
+  { name: "FER", input: process.env.INPUT_FER || path.join(DATA_DIR, "hybrid_input_FER.csv"),
     output: path.join(OUTPUT_DIR, "Hybrid_3_final_decision_FER_DA_binaran.csv") },
-  { name: "ABU", input: path.join(DATA_DIR, "hyb_ts2_novih_random_500_v2_BO_DA_binaran.csv"),
+  { name: "ABU", input: process.env.INPUT_ABU || path.join(DATA_DIR, "hybrid_input_ABU.csv"),
     output: path.join(OUTPUT_DIR, "Hybrid_3_final_decision_ABU_DA_binaran.csv") },
-];
+].filter(j => !process.env.ONLY || j.name === process.env.ONLY);
 
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
@@ -60,7 +61,7 @@ const SEED            = 42;
 const CALL_TIMEOUT_MS = 90000;  // reasoning model troši dosta tokena prije odgovora
 const CONCURRENCY     = 8;      // paralelni pozivi; smanji ako vidiš HTTP 429
 const MAX_RETRIES     = 3;      // pokušaja po rješenju (uključuje nevaljane odgovore)
-const LIMIT           = null;   // npr. 10 za probno pokretanje, null za sve
+const LIMIT           = process.env.LIMIT ? Number(process.env.LIMIT) : null;   // e.g. LIMIT=10 for a trial run
 const CSV_DELIMITER   = ";";
 
 // true  = šalji samo providerima koji podržavaju SVE tražene parametre
@@ -303,8 +304,11 @@ function parseAndValidate(raw) {
 // ────────────────────────────────────────────────────────────────────────────
 function loadRows(inputPath) {
   const raw = fs.readFileSync(inputPath, "utf-8");
+  // input may be ";"- or ","-separated (the output is always written with CSV_DELIMITER)
+  const firstLine = raw.split(/\r?\n/, 1)[0];
+  const inDelim = firstLine.includes(";") ? ";" : ",";
   const records = parse(raw, { columns: true, skip_empty_lines: true, bom: true,
-                               delimiter: CSV_DELIMITER, trim: true });
+                               delimiter: inDelim, trim: true });
   if (records.length === 0) throw new Error(`CSV je prazan: ${inputPath}`);
 
   const headers = Object.keys(records[0]);

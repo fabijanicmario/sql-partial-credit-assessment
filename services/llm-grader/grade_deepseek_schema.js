@@ -17,7 +17,8 @@ const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 // if you want the earlier Apr-2026 snapshot instead.
 const MODEL = "deepseek/deepseek-v4-pro-0813";
 
-const RUN_NUMBER = 500;
+// Run number stored with every score (500 = ABU, 50001 = FER in the study); override with RUN_NUMBER.
+const RUN_NUMBER = Number(process.env.RUN_NUMBER || 500);
 const CALL_TIMEOUT_MS = 90000; // "high" reasoning effort generates a lot of thinking tokens before the answer
 
 // How many grading calls to run in parallel. Sequential (1) is what made 10
@@ -34,7 +35,7 @@ const CONCURRENCY = 8;
 // gradingmethodid=6), this is what makes chunking work: just re-run the
 // script and it automatically picks up the next BATCH_LIMIT ungraded rows —
 // no need to hand-list specific idtograde values or track ranges yourself.
-const BATCH_LIMIT = 1200;
+const BATCH_LIMIT = Number(process.env.BATCH_LIMIT || 1200);
 
 // Fetching https://openrouter.ai/api/v1/generation after every call (for the
 // 💰 cost log line) roughly doubles network round-trips per row. Useful while
@@ -460,7 +461,8 @@ function getSchema(tasksourceid) {
 // also pinned a single upstream provider (see the `provider` field in
 // callAgent) — otherwise a provider switch mid-run can silently reset the
 // cache anyway and this optimization does nothing.
-const ACTIVE_SCHEMA_SOURCE = 2;
+// Override with SCHEMA_SOURCE=1 (FER, PostgreSQL) or SCHEMA_SOURCE=2 (ABU, SQL Server).
+const ACTIVE_SCHEMA_SOURCE = Number(process.env.SCHEMA_SOURCE || 2);
 const ACTIVE_SCHEMA = getSchema(ACTIVE_SCHEMA_SOURCE);
 if (!ACTIVE_SCHEMA) {
   throw new Error(`Unknown ACTIVE_SCHEMA_SOURCE: ${ACTIVE_SCHEMA_SOURCE}`);

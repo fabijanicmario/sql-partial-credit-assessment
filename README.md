@@ -51,7 +51,12 @@ examples/            synthetic data generator, a script that runs every analysis
                      sample_data/ (invented rows for the grading and test databases)
 ```
 
-## Quick start: analysis on synthetic data
+## Getting started
+
+**Step-by-step guide: [docs/getting-started.md](docs/getting-started.md)** — set up the pipeline
+with the invented sample data and run DA, SA, LLM grading and the three hybrid methods.
+
+Analysis on synthetic data (Python only):
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -63,34 +68,19 @@ With the real data, put the input files in `$SPC_WORKDIR/data` (file names and c
 [docs/data-format.md](docs/data-format.md)) and run the scripts listed in
 [docs/paper-mapping.md](docs/paper-mapping.md).
 
-## Quick start: grading pipeline
+Grading pipeline (Docker), in short:
 
 ```bash
 cp .env.example .env                # set the passwords
 docker compose --env-file .env -f deploy/docker-compose.yml up --build -d
-set -a; source .env; set +a       # the runners read PG_* and RABBIT_MQ_AMQP from the environment
+set -a; source .env; set +a         # the runners read PG_* and RABBIT_MQ_AMQP from the environment
 cd services/batch-runner && npm install
-npm start                           # grading configuration: config.yml -> src/config/config_FER.json
+TASK_IDS=1 npm start                                         # SA, default configuration
+CONFIG_JSON_PATH=./src/config/config_DA.json TASK_IDS=1 npm start   # DA (binary)
 ```
 
-The runners read the submissions from the grading database (`grader`, schema in
-`databases/grading_db_schema_postgresql.sql`, created empty by docker-compose); the tasks to
-grade are selected in the query in `src/bootstrap.js`. The test databases are created from the
-DDL; set `LOAD_SAMPLE_DATA=1` in `.env` to add the invented rows of `examples/sample_data/`
-(two assignments, five submissions), otherwise fill the tables with your own rows first.
-
-SA calibration (requires the pipeline to be running):
-
-```bash
-cd services/optimizer && pip install -r requirements.txt
-python algorithms/pso_search.py --help        # see algorithms/COMMANDS_hr.md for the runs used in the paper
-```
-
-LLM grading (requires an OpenRouter key and the grading database, `databases/grading_db_schema_postgresql.sql`):
-
-```bash
-cd services/llm-grader && npm install && node grade_deepseek_schema.js
-```
+LLM grading (`services/llm-grader`), the LLM arbiter (`services/llm-arbiter`) and SA calibration
+(`services/optimizer`) are described in the guide.
 
 The architecture and message flow are described in [docs/architecture.md](docs/architecture.md).
 

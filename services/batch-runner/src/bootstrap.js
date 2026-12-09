@@ -38,55 +38,28 @@ let result = {
 
 //FUNCTION: GetDataFromDatabase
 async function getDataFromDatabase() {
+    // Which tasks to grade: TASK_IDS="1,2" (comma-separated idtask values) or all tasks.
+    // The study graded the FER tasks and the ABU tasks (idtask 812-889) in separate runs.
+    const taskIds = (process.env.TASK_IDS || "")
+        .split(",").map((s) => s.trim()).filter((s) => /^\d+$/.test(s)).map(Number);
+    const taskFilter = taskIds.length ? `AND task.idtask = ANY($1::bigint[])` : "";
+    const params = taskIds.length ? [taskIds] : [];
+
     let query = `
-	        SELECT tograde.idtograde, tograde.studentsolution, task.correctsolution, 
+    SELECT tograde.idtograde, tograde.studentsolution, task.correctsolution,
            tograde.teacherfeedback, tograde.teachergradedpoints, task.maxpoints, task.taskcode, task.engineid, task.tasksourceid
     FROM tograde
     INNER JOIN task ON tograde.taskid = task.idtask
-    INNER JOIN taskconfig ON taskconfig.idtaskconfig = task.taskconfigid
-    INNER JOIN taskpool ON taskpool.idtaskpool = taskconfig.taskpoolid
-    WHERE tograde.studentsolution IS NOT NULL 
-	AND task.idtask IN (812, 813, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835, 836, 837, 838, 839, 840, 841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879, 880, 881, 882, 883, 884, 885, 886, 887, 888, 889)
+    WHERE tograde.studentsolution IS NOT NULL
+    ${taskFilter}
     ORDER BY tograde.idtograde ASC
 `
-
-    // let query = `
-    // SELECT tograde.idtograde, tograde.studentsolution, task.correctsolution, 
-    //        tograde.teacherfeedback, tograde.teachergradedpoints, task.maxpoints, task.taskcode, task.engineid
-    //     FROM tograde
-    //     INNER JOIN task ON tograde.taskid = task.idtask
-    //     INNER JOIN taskconfig ON taskconfig.idtaskconfig = task.taskconfigid
-    //     INNER JOIN taskpool ON taskpool.idtaskpool = taskconfig.taskpoolid
-    //     WHERE tograde.studentsolution IS NOT NULL AND tograde.idtograde between 56495 and 59181
-    //     ORDER BY tograde.idtograde ASC
-    // `
-    //     SELECT tograde.idtograde, tograde.studentsolution, task.correctsolution, 
-    //        tograde.teacherfeedback, tograde.teachergradedpoints, task.maxpoints, task.taskcode, task.engineid
-    // FROM tograde
-    // INNER JOIN task ON tograde.taskid = task.idtask
-    // INNER JOIN taskconfig ON taskconfig.idtaskconfig = task.taskconfigid
-    // INNER JOIN taskpool ON taskpool.idtaskpool = taskconfig.taskpoolid
-    // WHERE tograde.studentsolution IS NOT NULL AND taskpool.idtaskpool=7
-    // ORDER BY tograde.idtograde ASC
-    //     `;
-
-        
-    // let query = `
-    // SELECT tograde.idtograde, tograde.studentsolution, task.correctsolution, 
-    //        tograde.teacherfeedback, tograde.teachergradedpoints, task.maxpoints, task.taskcode
-    //     FROM tograde
-    //     INNER JOIN task ON tograde.taskid = task.idtask
-    //     INNER JOIN taskconfig ON taskconfig.idtaskconfig = task.taskconfigid
-    //     INNER JOIN taskpool ON taskpool.idtaskpool = taskconfig.taskpoolid
-    //     WHERE tograde.studentsolution IS NOT NULL AND tograde.idtograde=2003
-    //     ORDER BY tograde.idtograde ASC
-    //     `;
 
     try {
         // Connect to PostgreSQL
         pg = new pgDatabase();
         await pg.connect();
-        return await pg.executeQuery(query);
+        return await pg.executeQuery(query, params);
     } catch (error) {
         console.error("An error occurred:", error);
         throw error; // Re-throw to be handled in main function
@@ -108,6 +81,10 @@ async function main(_userConfigFilePath) {
 
         // User Config
         const config = getUserConfig(_userConfigFilePath);
+        // CONFIG_JSON_PATH in the environment overrides config.yml (e.g. a calibrated configuration
+        // from ../optimizer/results/best_configs/)
+        if (process.env.CONFIG_JSON_PATH) config.paths.CONFIG_JSON_PATH = process.env.CONFIG_JSON_PATH;
+        console.log(`Grading configuration: ${config.paths.CONFIG_JSON_PATH}`);
 
         // Get Data from Database
         const data = await getDataFromDatabase();
@@ -260,4 +237,4 @@ async function main(_userConfigFilePath) {
     }
 }
 
-main("./config.yml");
+main(process.env.RUNNER_CONFIG || "./config.yml");

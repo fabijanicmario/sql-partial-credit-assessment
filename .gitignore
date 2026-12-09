@@ -7,6 +7,11 @@
 data/
 output/
 example_run/
+out/
+# runner outputs (contain scores and feedback of the graded submissions)
+services/batch-runner/final_results.json
+services/batch-runner/export_ids.json
+services/batch-runner/error_ids.json
 services/*/src/database/*.csv
 *.dmp
 *.sql.gz

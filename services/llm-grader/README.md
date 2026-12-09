@@ -17,4 +17,6 @@ Notes:
   and asks for feedback in Croatian.
 * The Streamflix DDL embedded in the prompts lists 23 of the 25 tables (`packparam` and `payment`
   are missing). No FER reference solution or submission uses these two tables.
+* `grade_deepseek_schema.js` takes `SCHEMA_SOURCE` (1 = FER/PostgreSQL, 2 = ABU/SQL Server),
+  `RUN_NUMBER` and `BATCH_LIMIT` from the environment; see [docs/getting-started.md](../../docs/getting-started.md), step 8.
 * The arbiter of hybrid method 3 is in `../llm-arbiter`.
