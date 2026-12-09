@@ -1,0 +1,124 @@
+[
+    {
+        "GENERAL_SETTINGS": {
+            "task_code": "<TASK_CODE>",
+            "correct_answer": "<CORRECT_ANSWER>",
+            "analysis": 2,
+            "max_points": 3,
+            "engine": "mssql",
+            "schema": "dbo",
+            "database": "AdventureWorksOBP",
+            "timestamp": "2021-04-21T10:00:00"
+        },
+        "SQL_CLAUSES_WEIGHT": {
+            "clause_points_from": 57,
+            "clause_points_where": 46,
+            "clause_points_groupby": 41,
+            "clause_points_having": 22,
+            "clause_points_select": 1,
+            "clause_points_orderby": 13
+        },
+        "STATIC_METHOD_SETTINGS": {
+            "from_each_missing_table": {
+                "status": "on",
+                "deduct": 0,
+                "hard_stop": 0
+            },
+            "from_each_wrong_join": {
+                "status": "on",
+                "deduct": 77,
+                "hard_stop": 0
+            },
+            "from_on_wrong_part": {
+                "status": "on",
+                "deduct": 35,
+                "hard_stop": 0
+            },
+            "where_wrong_rows": {
+                "status": "on",
+                "deduct": 14,
+                "hard_stop": 0
+            },
+            "where_partial_correct_column": {
+                "status": "on",
+                "deduct": -62,
+                "hard_stop": 0
+            },
+            "where_same_value": {
+                "status": "on",
+                "deduct": -86,
+                "hard_stop": 0
+            },
+            "where_wrong_operator": {
+                "status": "on",
+                "deduct": 4,
+                "hard_stop": 0
+            },
+            "having_wrong_rows": {
+                "status": "on",
+                "deduct": 5,
+                "hard_stop": 0
+            },
+            "having_partial_correct_column": {
+                "status": "on",
+                "deduct": -1,
+                "hard_stop": 0
+            },
+            "having_same_value": {
+                "status": "on",
+                "deduct": -38,
+                "hard_stop": 0
+            },
+            "having_missing_function_column": {
+                "status": "on",
+                "deduct": 68,
+                "hard_stop": 0
+            },
+            "having_missing_aggregate_column": {
+                "status": "on",
+                "deduct": 74,
+                "hard_stop": 0
+            },
+            "groupby_not_correct": {
+                "status": "on",
+                "deduct": 62,
+                "hard_stop": 0
+            },
+            "groupby_partial_correct_column": {
+                "status": "on",
+                "deduct": -100,
+                "hard_stop": 0
+            },
+            "select_missing_regular_column": {
+                "status": "on",
+                "deduct": 21,
+                "hard_stop": 0
+            },
+            "select_missing_function_column": {
+                "status": "on",
+                "deduct": 84,
+                "hard_stop": 0
+            },
+            "select_missing_aggregate_column": {
+                "status": "on",
+                "deduct": 17,
+                "hard_stop": 0
+            },
+            "orderby_each_missing_column": {
+                "status": "on",
+                "deduct": 83,
+                "hard_stop": 0
+            },
+            "orderby_each_wrong_ascdesc": {
+                "status": "on",
+                "deduct": 71,
+                "hard_stop": 0
+            },
+            "orderby_each_wrong_column_order": {
+                "status": "on",
+                "deduct": 38,
+                "hard_stop": 0
+            }
+        }
+    }
+]

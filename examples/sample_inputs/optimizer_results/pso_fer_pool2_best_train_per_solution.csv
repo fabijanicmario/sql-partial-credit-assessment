@@ -1,0 +1,4 @@
+status,idtask,idtograde,actual,maxpoints,tasksourceid,pool,subset,grader
+ok,9,5,4.0,4,1,2,train,3.3519
+ok,2,12,4.0,4,1,2,train,3.4929
+ok,9,13,2.0,4,1,2,train,2.36

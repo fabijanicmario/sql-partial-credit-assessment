@@ -1,0 +1,5 @@
+db_run,model,prompt_config,institution,togradeid,idtask,category_no,category,max_points,teacher_points,teacher_pct_capped,llm_points,llm_pct,llm_confidence,in_exp1_100,in_exp2_10670,in_main_dataset
+7001,GPT-4.1,1,FER,8,16,7,Advanced GROUP BY,4,4.0,100.0,3.3253,83.1316,0.93,True,False,False
+63,Gemini,1,FER,8,16,7,Advanced GROUP BY,4,4.0,100.0,4.0,100.0,0.88,True,False,False
+50001,DeepSeek,8-9,FER,0,2,2,INNER JOIN,4,2.0,50.0,1.8327,45.8174,0.84,False,False,True
+500,DeepSeek,8-9,ABU,100000,129,10,Subquery in FROM,4,4.0,100.0,4.0,100.0,0.81,False,False,True

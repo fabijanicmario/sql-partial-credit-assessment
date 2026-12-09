@@ -1,0 +1,4 @@
+idtograde,idtask,pool,tasksourceid,Teacher_score,DA_score,SA_score,LLM_score,LLM_confidence,finalpercentage,decisionbasis
+100000,120,1,2,0.25,0,0.3332,0.0,0.85,43.7,synthetic
+100001,104,5,2,1.0,1,0.9225,1.0,0.83,100.0,synthetic
+100002,130,1,2,1.0,1,1.0,0.8913,0.89,80.7,synthetic

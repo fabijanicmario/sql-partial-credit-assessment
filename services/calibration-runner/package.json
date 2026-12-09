@@ -1,0 +1,19 @@
+{
+  "name": "c-mh-runner",
+  "version": "1.0.0",
+  "description": "App za lokalni runner",
+  "private": true,
+  "author": "",
+  "license": "MIT",
+  "main": "src/bootstrap.js",
+  "scripts": {
+    "start": "node src/bootstrap.js",
+    "test": "node tests/run_test.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.8",
+    "js-yaml": "^4.1.0",
+    "pg": "^8.11.3"
+  },
+  "type": "module"
+}

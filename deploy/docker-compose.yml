@@ -1,0 +1,105 @@
+# Single-machine deployment of the DA/SA grading pipeline.
+#
+#   cp .env.example .env        # in the repository root, then set the passwords
+#   docker compose --env-file ../.env -f deploy/docker-compose.yml up --build -d
+#   docker compose --env-file ../.env -f deploy/docker-compose.yml --profile mssql up -d   # + SQL Server
+#
+# Jobs are submitted with services/batch-runner or services/calibration-runner, run on the host
+# with RABBIT_MQ_AMQP=amqp://localhost and PG_HOST=localhost PG_DATABASE=grader (they read the
+# submissions from the grading database). The databases are created from the DDL in databases/;
+# set LOAD_SAMPLE_DATA=1 in .env to add the invented rows of examples/sample_data/ (one FER and
+# one ABU assignment with a few submissions). Real submissions are not part of this repository.
+#
+# The multi-node Docker Swarm set-up used for the experiments is in deploy/swarm/.
+
+name: sql-partial-credit
+
+x-service: &service
+  restart: on-failure
+  networks: [codd]
+  depends_on:
+    codd-rabbitmq:
+      condition: service_healthy
+
+services:
+  codd-rabbitmq:
+    build: { context: ../services/broker, dockerfile: Dockerfile.build }
+    hostname: codd-rabbitmq
+    ports: ["5672:5672", "15672:15672"]
+    networks: [codd]
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  codd-brain:          # orchestrator
+    <<: *service
+    build: { context: ../services/orchestrator, dockerfile: Dockerfile.build }
+    environment:
+      RABBIT_MQ_AMQP: amqp://codd-rabbitmq
+
+  codd-parser:
+    <<: *service
+    build: { context: ../services/parser, dockerfile: Dockerfile.build }
+    environment:
+      RABBIT_MQ_AMQP: amqp://codd-rabbitmq
+      PYTHON_BIN: /usr/local/bin/python
+
+  codd-static-analysis:
+    <<: *service
+    build: { context: ../services/static-analysis, dockerfile: Dockerfile.build }
+    environment:
+      RABBIT_MQ_AMQP: amqp://codd-rabbitmq
+
+  codd-dynamic-analysis:
+    <<: *service
+    build: { context: ../services/dynamic-analysis, dockerfile: Dockerfile.build }
+    environment:
+      RABBIT_MQ_AMQP: amqp://codd-rabbitmq
+      PG_HOST: codd-postgres
+      PG_PORT: 5432
+      PG_USER: ${PG_USER:-postgres}
+      PG_PASSWORD: ${PG_PASSWORD:?set PG_PASSWORD in .env}
+      MSSQL_HOST: codd-mssql
+      MSSQL_PORT: 1433
+      MSSQL_USER: ${MSSQL_USER:-sa}
+      MSSQL_PASSWORD: ${MSSQL_PASSWORD:-}
+
+  codd-postgres:       # test databases (Streamflix, two schema versions) and grading database
+    image: postgres:15.6
+    hostname: codd-postgres
+    networks: [codd]
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_USER: ${PG_USER:-postgres}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?set PG_PASSWORD in .env}
+      LOAD_SAMPLE_DATA: ${LOAD_SAMPLE_DATA:-0}
+    volumes:
+      - ./init/01_streamflix.sh:/docker-entrypoint-initdb.d/01_streamflix.sh:ro
+      - ../databases/streamflix_schema_postgresql.sql:/schemas/streamflix_schema_postgresql.sql:ro
+      - ../databases/streamflix_schema_exam_version_postgresql.sql:/schemas/streamflix_schema_exam_version_postgresql.sql:ro
+      - ./init/02_grading_db.sh:/docker-entrypoint-initdb.d/02_grading_db.sh:ro
+      - ../databases/grading_db_schema_postgresql.sql:/schemas/grading_db_schema_postgresql.sql:ro
+      - ../examples/sample_data:/samples:ro
+      - pg-data:/var/lib/postgresql/data
+
+  codd-mssql:          # test database for the SQL Server (ABU, AdventureWorksOBP) assignments
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    hostname: codd-mssql
+    profiles: [mssql]
+    networks: [codd]
+    ports: ["1433:1433"]
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_PASSWORD:?set MSSQL_PASSWORD in .env}
+    volumes:
+      - ../databases/adventureworksobp_schema_mssql.sql:/init/adventureworksobp_schema_mssql.sql:ro
+      - mssql-data:/var/opt/mssql
+
+networks:
+  codd: {}
+
+volumes:
+  pg-data: {}
+  mssql-data: {}

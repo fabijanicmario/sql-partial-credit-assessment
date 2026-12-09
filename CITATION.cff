@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "sql-partial-credit-assessment: code for partial credit assessment of SQL queries with dynamic analysis, static analysis, LLMs and hybrid methods"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: "Fabijanić"
+    given-names: "Mario"
+    affiliation: "Algebra Bernays University, Zagreb, Croatia"
+    orcid: "https://orcid.org/0000-0002-6456-3182"
+    email: "mario.fabijanic@algebra.hr"
+repository-code: "https://github.com/fabijanicmario/sql-partial-credit-assessment"
+# doi: 10.5281/zenodo.XXXXXXX        # add after the first Zenodo release
+preferred-citation:
+  type: article
+  title: "Partial credit assessment of SQL queries"
+  authors:
+    - family-names: "Fabijanić"
+      given-names: "Mario"
+      orcid: "https://orcid.org/0000-0002-6456-3182"
+    - family-names: "Mekterović"
+      given-names: "Igor"
+      orcid: "https://orcid.org/0000-0002-9813-1935"
+    - family-names: "Kučak"
+      given-names: "Danijel"
+      orcid: "https://orcid.org/0000-0003-2947-2389"
+    - family-names: "Orel"
+      given-names: "Ognjen"
+      orcid: "https://orcid.org/0000-0001-8903-6605"
+  journal: "Applied Sciences"
+  year: 2026
+  # volume, issue, start, doi: add after publication

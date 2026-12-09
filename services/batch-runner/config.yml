@@ -1,0 +1,3 @@
+# Grading configuration used by the batch runner (one of src/config/*.json)
+paths:
+  CONFIG_JSON_PATH: ./src/config/config_FER.json

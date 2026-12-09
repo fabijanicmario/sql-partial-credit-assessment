@@ -1,0 +1,60 @@
+[
+    {
+        "GENERAL_SETTINGS": {
+            "task_code": "<TASK_CODE>",
+            "correct_answer": "<CORRECT_ANSWER>",
+            "analysis": 2,
+            "max_points": 3,
+            "engine": "postgresql",
+            "schema": "streamflix",
+            "database": "streamflix",
+            "timestamp": "2021-04-21T10:00:00"
+        },
+        "SQL_CLAUSES_WEIGHT": {
+            "clause_points_from": 50,
+            "clause_points_where": 15,
+            "clause_points_groupby": 30,
+            "clause_points_having": 10,
+            "clause_points_select": 20,
+            "clause_points_orderby": 10,
+            "clause_points_data": 90
+        },
+        "DYNAMIC_METHOD_SETTINGS": {
+            "wrong_number_of_rows": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "wrong_rows": {
+                "status": "on",
+                "deduct": 10,
+                "hard_stop": 0
+            },
+            "partial_correct_rows": {
+                "status": "on",
+                "deduct": -5,
+                "hard_stop": 0
+            },
+            "wrong_columns": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "partial_correct_columns": {
+                "status": "on",
+                "deduct": -5,
+                "hard_stop": 0
+            },
+            "wrong_order_columns": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "wrong_order_rows": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            }
+        }
+    }
+]

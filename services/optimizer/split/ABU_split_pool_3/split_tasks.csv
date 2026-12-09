@@ -1,0 +1,12 @@
+idtask,pool,tasksourceid,n_solutions,subset
+813,3,2,4,train
+816,3,2,3,test
+827,3,2,33,test
+828,3,2,44,train
+839,3,2,25,train
+842,3,2,29,train
+853,3,2,5,train
+854,3,2,5,test
+872,3,2,3,train
+881,3,2,3,test
+882,3,2,3,test

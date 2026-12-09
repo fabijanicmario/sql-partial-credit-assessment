@@ -1,0 +1,11 @@
+{
+  "name": "llm-final-decision",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "csv-parse": "^5.6.0",
+    "csv-stringify": "^6.9.0",
+    "dotenv": "^16.6.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "c-dynamic-analysis",
+  "version": "1.0.0",
+  "description": "App za dinamicki parser",
+  "private": true,
+  "license": "MIT",
+  "main": "src/bootstrap.js",
+  "scripts": {
+    "start": "node src/bootstrap.js",
+    "start:prod": "npm i && node src/bootstrap.js",
+    "start:high-mem": "node src/bootstrap.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "type": "module",
+  "dependencies": {
+    "amqplib": "^0.10.8",
+    "express": "^5.1.0",
+    "mssql": "^11.0.1",
+    "pg": "^8.16.3"
+  }
+}

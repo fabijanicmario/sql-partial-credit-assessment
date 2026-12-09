@@ -1,0 +1,18 @@
+{
+  "name": "llm-grader",
+  "version": "1.0.0",
+  "description": "LLM-based partial-credit grading of SQL queries (OpenRouter / OpenAI API)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "grade:main": "node grade_deepseek_schema.js",
+    "grade:baseline": "node grade_baseline.js",
+    "grade:gpt41": "node grade_gpt41_openai.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "pg": "^8.11.3",
+    "node-fetch": "^3.3.2"
+  },
+  "license": "MIT"
+}

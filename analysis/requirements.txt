@@ -1,0 +1,7 @@
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn==1.7.0   # pinned: Gradient Boosting results of hybrid method 1 depend on the version
+matplotlib>=3.7
+pingouin>=0.5
+openpyxl>=3.1

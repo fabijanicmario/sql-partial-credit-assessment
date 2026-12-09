@@ -1,0 +1,41 @@
+GA run_id=ga_abu_pool7 seed=42 population=20 generations=8
+Train MSE: 0.06822584374999999
+Test MSE: 0.17183817193548387
+
+Najbolji parametri:
+  clause_points_from = 99
+  clause_points_where = 18
+  clause_points_groupby = 66
+  clause_points_having = 13
+  clause_points_select = 23
+  clause_points_orderby = 31
+  from_each_missing_table = 99
+  from_each_wrong_join = 4
+  from_on_wrong_part = 22
+  where_wrong_rows = 17
+  where_partial_correct_column = -67
+  where_same_value = -99
+  where_wrong_operator = 89
+  having_wrong_rows = 86
+  having_partial_correct_column = -68
+  having_same_value = -61
+  having_missing_function_column = 85
+  having_missing_aggregate_column = 20
+  groupby_not_correct = 38
+  groupby_partial_correct_column = -8
+  select_missing_regular_column = 77
+  select_missing_function_column = 30
+  select_missing_aggregate_column = 67
+  orderby_each_missing_column = 59
+  orderby_each_wrong_ascdesc = 24
+  orderby_each_wrong_column_order = 10
+
+Povijest (generacija, best_fitness, best_train_mse_approx):
+  (1, 9.284569305285169, 0.10770558839285714)
+  (2, 9.284569305285169, 0.10770558839285714)
+  (3, 11.553088685044818, 0.08655693964285713)
+  (4, 12.63541886066049, 0.07914260785714286)
+  (5, 14.657202388940776, 0.06822584374999999)
+  (6, 14.657202388940776, 0.06822584374999999)
+  (7, 14.657202388940776, 0.06822584374999999)
+  (8, 14.657202388940776, 0.06822584374999999)

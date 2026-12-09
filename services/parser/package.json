@@ -1,0 +1,27 @@
+{
+  "name": "c-parser",
+  "version": "1.0.0",
+  "description": "App za lokalni parser",
+  "private": true,
+  "author": "",
+  "license": "MIT",
+  "main": "src/bootstrap.js",
+  "scripts": {
+    "start": "nodemon --watch src src/bootstrap.js",
+    "start:prod": "pip install -r requirements.txt && npm i && node src/bootstrap.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "type": "module",
+  "dependencies": {
+    "amqplib": "^0.10.8",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pythonia": "^1.1.0"
+  }
+}

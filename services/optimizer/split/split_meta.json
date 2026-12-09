@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "attempts": 2000,
+  "target_test_share": 0.3,
+  "achieved_test_share": 0.2997,
+  "score": 0.009525,
+  "input_sha256": "97f43f85194e493f59b9b27512f3e4ba2c4351a80c8ac831bf41da46ce3ac846",
+  "exclude_null_teacher": false,
+  "dropped_null_teacher": 0,
+  "tasks": 178,
+  "solutions": 10105,
+  "train_tasks": 109,
+  "test_tasks": 69,
+  "train_solutions": 7077,
+  "test_solutions": 3028
+}

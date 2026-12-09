@@ -1,0 +1,41 @@
+PSO run_id=pso_pool5_combined seed=42 particles=20 iterations=8
+Train MSE: 0.0593520233605439
+Test MSE: 0.08398489731218696
+
+Najbolji parametri:
+  clause_points_from = 25
+  clause_points_where = 27
+  clause_points_groupby = 75
+  clause_points_having = 19
+  clause_points_select = 6
+  clause_points_orderby = 39
+  from_each_missing_table = 35
+  from_each_wrong_join = 67
+  from_on_wrong_part = 48
+  where_wrong_rows = 38
+  where_partial_correct_column = -38
+  where_same_value = -64
+  where_wrong_operator = 20
+  having_wrong_rows = 61
+  having_partial_correct_column = -36
+  having_same_value = -100
+  having_missing_function_column = 17
+  having_missing_aggregate_column = 0
+  groupby_not_correct = 16
+  groupby_partial_correct_column = -100
+  select_missing_regular_column = 76
+  select_missing_function_column = 47
+  select_missing_aggregate_column = 71
+  orderby_each_missing_column = 56
+  orderby_each_wrong_ascdesc = 31
+  orderby_each_wrong_column_order = 10
+
+Povijest (iteracija, best_fitness, best_train_mse, uspjesnih/ukupno cestica):
+  (1, 12.874448565538302, 0.07767322964625852, 20, 20)
+  (2, 12.922709479607622, 0.07738315262585037, 20, 20)
+  (3, 14.604126645386227, 0.06847379677551088, 20, 20)
+  (4, 16.24705235089632, 0.061549626258502944, 20, 20)
+  (5, 16.298662156381837, 0.06135472902040884, 20, 20)
+  (6, 16.497191976761002, 0.060616376496597964, 19, 20)
+  (7, 16.686900570390648, 0.059927246272109214, 20, 20)
+  (8, 16.84862525958603, 0.0593520233605439, 20, 20)

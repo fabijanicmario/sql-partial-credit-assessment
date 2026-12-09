@@ -1,0 +1,4 @@
+institution,teacher_score_bin,da_score,count,bin_order,n_institution,share_pct
+ABU,0–20,0,96,1,900,10.6667
+ABU,0–20,1,0,1,900,0.0
+ABU,20–40,0,169,2,900,18.7778

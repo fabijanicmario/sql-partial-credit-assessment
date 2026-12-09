@@ -1,0 +1,21 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# data and results (never commit student submissions)
+data/
+output/
+example_run/
+services/*/src/database/*.csv
+*.dmp
+*.sql.gz
+
+# runtime
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+*.log
+logs/
+.DS_Store
