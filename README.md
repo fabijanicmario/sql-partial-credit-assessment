@@ -102,8 +102,9 @@ The repository supports reproduction at two levels.
 `docs/data-format.md`, the scripts in `analysis/` reproduce every table of the paper and of
 Supplementary File S1 to the last reported digit; this was checked on the authors' data
 (see `docs/paper-mapping.md`). Use the package versions in `analysis/requirements.txt`
-(scikit-learn 1.7.0 is required for hybrid method 1). These files are available from the
-corresponding author on request (see Data availability).
+(scikit-learn 1.7.0 is required for hybrid method 1). These files contain student data and
+are not distributed (see Data availability); invented files in the same format are provided in
+`examples/sample_inputs/` so that every script can be run.
 
 **From the raw submissions (not fully reproducible).** Re-running the whole pipeline would
 also require the student submissions, the rows of the test databases (only their DDL is
@@ -125,9 +126,9 @@ The submissions come from two higher-education institutions (FER, University of 
 ABU, Algebra Bernays University). They are students' work and cannot be published. The
 repository contains the code, the database schemas, the calibrated SA configurations
 (`services/optimizer/results/best_configs`), task-level train/test splits (assignment IDs
-only) and the prompts. The exam assignments with reference solutions, the anonymised student
-submissions and the derived output tables are available from the corresponding author upon
-reasonable request, consistent with institutional privacy requirements.
+only), the prompts and invented sample data. The student submissions and teacher scores are
+not publicly available because they contain personal data of students and are subject to the
+institutional ethics approvals and the GDPR.
 
 ## Notes
 
