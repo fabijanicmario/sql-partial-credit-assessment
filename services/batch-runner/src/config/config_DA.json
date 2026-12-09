@@ -1,0 +1,209 @@
+[
+    {
+        "GENERAL_SETTINGS": {
+            "task_code": "<TASK_CODE>",
+            "correct_answer": "<CORRECT_ANSWER>",
+            "analysis": 1,
+            "max_points": 3,
+            "engine": "postgresql",
+            "schema": "public",
+            "database": "streamflix_v2",
+            "timestamp": "2021-04-21T10:00:00"
+        },
+        "SQL_CLAUSES_WEIGHT": {
+            "clause_points_from": 50,
+            "clause_points_where": 15,
+            "clause_points_groupby": 30,
+            "clause_points_having": 10,
+            "clause_points_select": 20,
+            "clause_points_orderby": 10,
+            "clause_points_data": 100
+        },
+        "DYNAMIC_METHOD_SETTINGS": {
+            "wrong_number_of_rows": {
+                "status": "on",
+                "deduct": 100,
+                "hard_stop": 0
+            },
+            "where_wrong_rows": {
+                "status": "off",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "wrong_rows": {
+                "status": "on",
+                "deduct": 100,
+                "hard_stop": 0
+            },
+            "wrong_columns": {
+                "status": "off",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "partial_correct_columns": {
+                "status": "off",
+                "deduct": -50,
+                "hard_stop": 0
+            },
+            "wrong_order_columns": {
+                "status": "off",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "wrong_order_rows": {
+                "status": "off",
+                "deduct": 50,
+                "hard_stop": 0
+            }
+        },
+        "STATIC_METHOD_SETTINGS": {
+            "from_each_missing_table": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "from_use_specific_join": {
+                "status": "off",
+                "deduct": 100,
+                "hard_stop": 0,
+                "specific_join": "cross join"
+            },
+            "from_each_wrong_join": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "from_on_wrong_part": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "from_max_joins_allowed": {
+                "status": "off",
+                "deduct": 50,
+                "hard_stop": 0,
+                "num": 3
+            },
+            "where_wrong_rows": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "where_partial_correct_column": {
+                "status": "on",
+                "deduct": -25,
+                "hard_stop": 0
+            },
+            "where_use_specific_operator": {
+                "status": "off",
+                "deduct": 100,
+                "hard_stop": 0,
+                "specific_operator": "like"
+            },
+            "where_missing_subquery": {
+                "status": "off",
+                "deduct": 100,
+                "hard_stop": 0,
+                "num": 0
+            },
+            "where_same_value": {
+                "status": "on",
+                "deduct": -25,
+                "hard_stop": 0
+            },
+            "where_wrong_operator": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "having_wrong_rows": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "having_partial_correct_column": {
+                "status": "on",
+                "deduct": -25,
+                "hard_stop": 0
+            },
+            "having_use_specific_operator": {
+                "status": "off",
+                "deduct": 100,
+                "hard_stop": 0,
+                "specific_operator": "like"
+            },
+            "having_missing_subquery": {
+                "status": "off",
+                "deduct": 100,
+                "hard_stop": 0,
+                "num": 1
+            },
+            "having_same_value": {
+                "status": "on",
+                "deduct": -25,
+                "hard_stop": 0
+            },
+            "having_missing_clause": {
+                "status": "on",
+                "deduct": 100,
+                "hard_stop": 0
+            },
+            "having_missing_function_column": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "having_missing_aggregate_column": {
+                "status": "on",
+                "deduct": 25,
+                "hard_stop": 0
+            },
+            "groupby_not_correct": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "groupby_partial_correct_column": {
+                "status": "on",
+                "deduct": -10,
+                "hard_stop": 0
+            },
+            "select_missing_regular_column": {
+                "status": "on",
+                "deduct": 20,
+                "hard_stop": 0
+            },
+            "select_missing_function_column": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "select_missing_aggregate_column": {
+                "status": "on",
+                "deduct": 25,
+                "hard_stop": 0
+            },
+            "select_subqueries_required": {
+                "status": "off",
+                "deduct": 100,
+                "hard_stop": 0,
+                "num": 2
+            },
+            "orderby_each_missing_column": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "orderby_each_wrong_ascdesc": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            },
+            "orderby_each_wrong_column_order": {
+                "status": "on",
+                "deduct": 50,
+                "hard_stop": 0
+            }
+        }
+    }
+]
