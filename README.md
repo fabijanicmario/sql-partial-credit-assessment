@@ -16,7 +16,7 @@ awarding partial credit for student SQL queries against teacher scores:
 | **LLM** | an LLM grades the query from the assignment, reference solution, database schema and grading instructions | `services/llm-grader` |
 | **Hybrids 1–3** | ML fusion, rule-based fusion and an LLM arbiter that combine DA, SA and LLM | `analysis/hybrids`, `services/llm-arbiter` |
 
-Student submissions and teacher scores are **not** included (personal data of students; see
+Student submissions and teacher scores are **not** included (students' exam work; see
 [Data availability](#data-availability)). Every analysis script can be run on the synthetic
 dataset produced by `examples/make_synthetic_data.py`.
 
@@ -127,8 +127,9 @@ ABU, Algebra Bernays University). They are students' work and cannot be publishe
 repository contains the code, the database schemas, the calibrated SA configurations
 (`services/optimizer/results/best_configs`), task-level train/test splits (assignment IDs
 only), the prompts and invented sample data. The student submissions and teacher scores are
-not publicly available because they contain personal data of students and are subject to the
-institutional ethics approvals and the GDPR.
+not publicly available: although anonymised, they are students' exam work, and under the
+conditions of the ethics approval (Ethics Committee of FER, University of Zagreb) the dataset is
+not to be published.
 
 ## Notes
 
