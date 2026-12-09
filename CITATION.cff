@@ -3,6 +3,7 @@ message: "If you use this code, please cite the paper below."
 title: "sql-partial-credit-assessment: code for partial credit assessment of SQL queries with dynamic analysis, static analysis, LLMs and hybrid methods"
 type: software
 version: 1.0.0
+date-released: "2026-12-09"
 license: MIT
 authors:
   - family-names: "Fabijanić"
@@ -11,7 +12,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-6456-3182"
     email: "mario.fabijanic@algebra.hr"
 repository-code: "https://github.com/fabijanicmario/sql-partial-credit-assessment"
-# doi: 10.5281/zenodo.XXXXXXX        # add after the first Zenodo release
+doi: "10.5281/zenodo.25008398"
 preferred-citation:
   type: article
   title: "Partial credit assessment of SQL queries"

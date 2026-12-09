@@ -1,5 +1,7 @@
 # SQL partial-credit assessment: dynamic analysis, static analysis, LLMs and hybrids
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25008398.svg)](https://doi.org/10.5281/zenodo.25008398)
+
 Code accompanying the paper
 
 > Mario Fabijanić, Igor Mekterović, Danijel Kučak and Ognjen Orel, *Partial credit assessment of SQL queries*, Applied Sciences, 2026. DOI: [to be added]
@@ -142,4 +144,8 @@ The code was written by Mario Fabijanić. Authors of the paper:
 
 ## Citation and licence
 
-See `CITATION.cff`, or cite the paper above. The code is released under the MIT licence (`LICENSE`).
+Please cite the paper above. To cite the code itself, use the archived release on Zenodo:
+
+> Fabijanić, M. (2026). *sql-partial-credit-assessment* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25008398
+
+See also `CITATION.cff`. The code is released under the MIT licence (`LICENSE`).
