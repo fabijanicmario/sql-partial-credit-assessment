@@ -45,7 +45,7 @@ services/            the grading pipeline (Node.js microservices + Python optimi
   llm-arbiter/       Hybrid 3: LLM decides the final score from DA, SA and LLM scores
 databases/           DDL of the two test databases and of the grading database (no data)
 deploy/              docker-compose.yml for one machine; swarm/ = multi-node set-up used in the study
-docs/                architecture, data formats, mapping of scripts to the paper, publishing notes
+docs/                architecture, data formats, mapping of scripts to the paper
 examples/            synthetic data generator, a script that runs every analysis,
                      sample_inputs/ (invented rows of every analysis input file) and
                      sample_data/ (invented rows for the grading and test databases)
