@@ -132,7 +132,7 @@ The code was written by Mario Fabijanić. Authors of the paper:
 * Mario Fabijanić, Algebra Bernays University, Zagreb ([ORCID 0000-0002-6456-3182](https://orcid.org/0000-0002-6456-3182)), mario.fabijanic@algebra.hr
 * Igor Mekterović, University of Zagreb, Faculty of Electrical Engineering and Computing ([ORCID 0000-0002-9813-1935](https://orcid.org/0000-0002-9813-1935))
 * Danijel Kučak, Algebra Bernays University, Zagreb ([ORCID 0000-0003-2947-2389](https://orcid.org/0000-0003-2947-2389))
-* Ognjen Orel, University of Zagreb, University Computing Centre (SRCE) ([ORCID 0000-0001-8903-6605](https://orcid.org/0000-0001-8903-6605))
+* Ognjen Orel, University of Zagreb University Computing Centre (SRCE) and University of Zagreb Faculty of Science, Department of Mathematics ([ORCID 0000-0001-8903-6605](https://orcid.org/0000-0001-8903-6605))
 
 ## Citation and licence
 
