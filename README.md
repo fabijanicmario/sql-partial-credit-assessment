@@ -4,7 +4,7 @@
 
 Code accompanying the paper
 
-> Mario Fabijanić, Igor Mekterović, Danijel Kučak and Ognjen Orel, *Partial credit assessment of SQL queries*, Applied Sciences, 2026. DOI: [to be added]
+> Mario Fabijanić, Igor Mekterović, Danijel Kučak and Ognjen Orel, *Partial credit assessment of SQL queries*, submitted to Applied Sciences, 2026.
 
 The repository contains the grading pipeline and the analysis code used to compare four ways of
 awarding partial credit for student SQL queries against teacher scores:
